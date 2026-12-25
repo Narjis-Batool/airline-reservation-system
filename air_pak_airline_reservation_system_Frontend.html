@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Air Pak — Domestic Flight Reservation</title>
+<style>
+  :root {
+    --navy-950: #0A0F1A;
+    --navy-900: #0B192C;
+    --navy-800: #0F2340;
+    --blue-dark: #163A63;
+    --blue-mid: #1D4ED8;
+    --blue-light: #3B82F6;
+    --blue-sky: #60A5FA;
+    --blue-ice: #E0F2FE;
+
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFC;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --text-soft: #334155;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --ok-text: #0C4A6E;
+    --ok-bg: #E0F2FE;
+    --ok-border: #3B82F6;
+
+    --err-text: #111827;
+    --err-bg: #F1F5F9;
+    --err-border: #0B192C;
+
+    --danger-bg: #111827;
+    --danger-hover: #000000;
+
+    --shadow-sm: 0 1px 2px rgba(11, 25, 44, 0.06);
+    --shadow-md: 0 4px 14px rgba(11, 25, 44, 0.08);
+    --shadow-lg: 0 14px 36px rgba(10, 15, 26, 0.18);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0A0F1A;
+    --surface: #0F172A;
+    --surface-alt: #131E33;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-soft: #CBD5E1;
+    --border: #1E293B;
+    --border-strong: #334155;
+
+    --ok-text: #E0F2FE;
+    --ok-bg: #163A63;
+    --ok-border: #60A5FA;
+
+    --err-text: #F1F5F9;
+    --err-bg: #1E293B;
+    --err-border: #94A3B8;
+
+    --danger-bg: #1E293B;
+    --danger-hover: #334155;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14.5px/1.5 "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--navy-900);
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .brand-mark svg {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-top: 3px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--navy-800);
+    color: #E2E8F0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--blue-dark);
+    border-color: var(--blue-sky);
+  }
+
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ===== NAVIGATION BAR ===== */
+  .nav-bar {
+    background: var(--navy-800);
+    border-bottom: 1px solid var(--navy-950);
+  }
+
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+  }
+
+  .nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-inner a {
+    color: #CBD5E1;
+    text-decoration: none;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nav-inner a:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-inner a.active {
+    color: #FFFFFF;
+    font-weight: 600;
+    border-bottom-color: var(--blue-sky);
+    background: rgba(59, 130, 246, 0.12);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+  }
+
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .page-header p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .task-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue-dark);
+    background: var(--blue-ice);
+    border: 1px solid #BAE6FD;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  :root[data-theme="dark"] .task-badge {
+    color: var(--blue-sky);
+    background: var(--navy-800);
+    border-color: var(--blue-dark);
+  }
+
+  /* ===== METRICS STRIP (HERO SUMMARY) ===== */
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    background: var(--navy-900);
+    border: 1px solid var(--navy-800);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .metric-item {
+    padding: 4px 12px;
+    border-left: 2px solid var(--blue-light);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .metric-item:hover {
+    opacity: 0.9;
+  }
+
+  .metric-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94A3B8;
+  }
+
+  .metric-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-sub {
+    font-size: 12px;
+    color: var(--blue-sky);
+    margin-top: 1px;
+  }
+
+  /* ===== CARDS & FORMS ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .form-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .form-row > * {
+    flex: 1;
+    min-width: 170px;
+  }
+
+  .form-row > button {
+    flex: none;
+  }
+
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-soft);
+    letter-spacing: 0.01em;
+  }
+
+  input, select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  }
+
+  input:disabled {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 18px;
+    padding: 9px 0 4px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .radio-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+    accent-color: var(--blue-dark);
+    cursor: pointer;
+  }
+
+  /* ===== BUTTONS ===== */
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--blue-dark);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 9.5px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.08s ease;
+  }
+
+  button:hover {
+    background: var(--navy-800);
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  button.btn-primary {
+    background: var(--blue-light);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover {
+    background: #2563EB;
+  }
+
+  button.btn-danger {
+    background: var(--danger-bg);
+    color: #FFFFFF;
+  }
+
+  button.btn-danger:hover {
+    background: var(--danger-hover);
+  }
+
+  button.btn-ghost {
+    background: transparent;
+    color: var(--text-soft);
+    border-color: var(--border-strong);
+  }
+
+  button.btn-ghost:hover {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+
+  /* ===== DATA TABLES ===== */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--navy-900);
+    color: #E2E8F0;
+    text-align: left;
+    padding: 11px 16px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  tbody tr:hover td {
+    background: var(--surface-alt);
+  }
+
+  .flight-pill {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--blue-dark);
+    background: var(--blue-ice);
+    border: 1px solid #BAE6FD;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root[data-theme="dark"] .flight-pill {
+    color: var(--blue-sky);
+    background: var(--navy-800);
+    border-color: var(--blue-dark);
+  }
+
+  .city-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .city-link:hover {
+    color: var(--blue-light);
+    background: none;
+    text-decoration: underline;
+  }
+
+  .pax-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pax-badge.active {
+    background: var(--blue-ice);
+    border-color: #93C5FD;
+    color: var(--blue-dark);
+  }
+
+  :root[data-theme="dark"] .pax-badge.active {
+    background: var(--blue-dark);
+    border-color: var(--blue-sky);
+    color: #FFFFFF;
+  }
+
+  .time-mono {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ===== ALERTS & STATUS ===== */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .alert.ok {
+    color: var(--ok-text);
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+  }
+
+  .alert.er {
+    color: var(--err-text);
+    background: var(--err-bg);
+    border-color: var(--err-border);
+  }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .result-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+  }
+
+  .route-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .route-hop {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--blue-dark);
+    background: var(--blue-ice);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  :root[data-theme="dark"] .route-hop {
+    color: var(--blue-sky);
+    background: var(--navy-800);
+  }
+
+  ol.city-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  ol.city-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  ol.city-list li:first-child {
+    border-top: 0;
+  }
+
+  ol.city-list .idx {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--navy-900);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .muted {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin: 6px 0 14px;
+  }
+
+  /* ===== BOARDING PASS / TICKET ===== */
+  .ticket {
+    --notch: var(--bg);
+    position: relative;
+    display: flex;
+    max-width: 800px;
+    width: 100%;
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #CBD5E1;
+    margin-bottom: 22px;
+  }
+
+  .ticket::before, .ticket::after {
+    content: "";
+    position: absolute;
+    right: 204px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--notch);
+    transform: translateX(50%);
+    z-index: 2;
+  }
+
+  .ticket::before { top: -11px; }
+  .ticket::after { bottom: -11px; }
+
+  .ticket-main {
+    flex: 1;
+    min-width: 0;
+    border-radius: 11px 0 0 11px;
+    overflow: hidden;
+  }
+
+  .ticket-head {
+    background: var(--navy-900);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 3px solid var(--blue-light);
+  }
+
+  .ticket-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ticket-brand-logo {
+    width: 28px;
+    height: 28px;
+    background: #FFFFFF;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ticket-brand-logo svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ticket-brand b {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+  }
+
+  .ticket-brand span {
+    font-size: 11px;
+    color: #94A3B8;
+    display: block;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ticket-type-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #E0F2FE;
+    background: rgba(59, 130, 246, 0.25);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .ticket-body {
+    padding: 6px 22px 18px;
+  }
+
+  .ticket-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #E2E8F0;
+    padding: 12px 0 5px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--navy-900);
+  }
+
+  .ticket-section-head span {
+    color: var(--blue-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ticket-leg {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  .leg-point {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .leg-point.right {
+    text-align: right;
+  }
+
+  .iata-code {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--navy-900);
+    line-height: 1;
+  }
+
+  .leg-time {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leg-city {
+    font-size: 12px;
+    color: #64748B;
+  }
+
+  .leg-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+  }
+
+  .leg-mid small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .leg-line {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    color: var(--blue-dark);
+  }
+
+  .leg-line i {
+    flex: 1;
+    border-top: 1.5px dashed #94A3B8;
+  }
+
+  .leg-line svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--blue-dark);
+    transform: rotate(90deg);
+  }
+
+  .layover-badge {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #163A63;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+
+  .ticket-stub {
+    width: 204px;
+    flex: none;
+    background: var(--navy-800);
+    color: #FFFFFF;
+    border-left: 2px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 0 11px 11px 0;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .stub-field small {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #94A3B8;
+    margin-bottom: 2px;
+  }
+
+  .stub-field b {
+    display: block;
+    font-size: 14.5px;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .stub-field .pax-name {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .stub-barcode svg {
+    width: 100%;
+    height: 44px;
+    display: block;
+  }
+
+  .stub-barcode rect {
+    fill: #FFFFFF;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 26, 0.72);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: auto;
+    padding: 32px 16px;
+    z-index: 50;
+  }
+
+  .modal-dialog {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 850px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .modal-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .modal-head p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    padding: 16px 24px;
+  }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 820px) {
+    .metrics-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .header-inner, .nav-inner, main {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .ticket {
+      flex-direction: column;
+    }
+    .ticket::before, .ticket::after {
+      display: none;
+    }
+    .ticket-main {
+      border-radius: 11px 11px 0 0;
+    }
+    .ticket-stub {
+      width: auto;
+      border-left: 0;
+      border-top: 2px dashed rgba(255, 255, 255, 0.35);
+      border-radius: 0 0 11px 11px;
+    }
+    .iata-code {
+      font-size: 26px;
+    }
+    .brand-name {
+      font-size: 18px;
+    }
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .site-header, .nav-bar, .site-footer, .modal-head, .modal-actions, main {
+      display: none !important;
+    }
+    .modal-backdrop {
+      position: static;
+      background: none;
+      padding: 0;
+    }
+    .modal-dialog {
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+    .ticket {
+      box-shadow: none;
+      --notch: #FFFFFF;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#flights" class="brand" aria-label="Air Pak Home">
+      <span class="brand-mark">
+        <!-- Custom geometric wing/delta emblem for Air Pak -->
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="4,30 22,8 28,8 14,30" fill="#0B192C"/>
+          <polygon points="15,30 28,12 36,12 24,30" fill="#163A63"/>
+          <polygon points="20,30 30,19 36,19 29,30" fill="#3B82F6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">AIR PAK</span>
+        <span class="brand-sub">Pakistan Domestic Network</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle color theme">
+        <svg id="themeIcon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="Primary navigation">
+  <div class="nav-inner" id="nav"></div>
+</nav>
+
+<main id="main"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Air Pak &middot; Domestic Aviation Reservation System</span>
+    <span>Hub Operations: LHE &middot; KHI &middot; ISB &middot; UET &middot; PEW</span>
+  </div>
+</footer>
+
+<script>
+/* ===== BACKEND (Faithful port of the original data structures & algorithms) ===== */
+const MAXCITY = 30, ROUND = 0, ONEWAY = 1, MINLAY = 30;
+let cities = Array(MAXCITY).fill(null), flights = [], res = [];
+
+const hash = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % MAXCITY;
+
+function findCity(n) {
+  let i = hash(n), s = i;
+  while (cities[i]) {
+    if (cities[i].name === n) return i;
+    i = (i + 1) % MAXCITY;
+    if (i === s) break;
+  }
+  return -1;
+}
+
+function getAdd(n) {
+  let i = hash(n), s = i;
+  while (cities[i]) {
+    if (cities[i].name === n) return i;
+    i = (i + 1) % MAXCITY;
+    if (i === s) return -1;
+  }
+  cities[i] = { name: n, dep: [], arr: [] };
+  return i;
+}
+
+const mins = t => Math.floor(t / 100) * 60 + t % 100;
+const dur = f => { const d = mins(f.arr) - mins(f.dep); return d < 0 ? d + 1440 : d; };
+const lay = (a, b) => { const d = mins(b.dep) - mins(a.arr); return d < 0 ? d + 1440 : d; };
+const byNo = n => flights.find(f => f.no === n);
+
+function ins(l, f, k) {
+  let i = 0;
+  while (i < l.length && l[i][k] <= f[k]) i++;
+  l.splice(i, 0, f);
+}
+
+function addFlight(no, s, d, e, a) {
+  const f = { no, s, dep: d, e, arr: a, pax: 0 };
+  ins(cities[getAdd(s)].dep, f, 'dep');
+  ins(cities[getAdd(e)].arr, f, 'arr');
+  flights.push(f);
+  flights.sort((x, y) => x.no - y.no);
+}
+
+[
+  [111, 'Lahore', 700, 'Karachi', 830],
+  [205, 'Islamabad', 900, 'Lahore', 955],
+  [310, 'Lahore', 630, 'Islamabad', 725],
+  [412, 'Karachi', 1100, 'Lahore', 1230],
+  [520, 'Karachi', 1400, 'Quetta', 1530],
+  [630, 'Quetta', 1700, 'Peshawar', 1800]
+].forEach(a => addFlight(...a));
+
+function reach(a) {
+  const out = [], vis = {}, go = (i, st) => {
+    vis[i] = 1;
+    if (!st) out.push(cities[i].name);
+    for (const f of cities[i].dep) {
+      const n = findCity(f.e);
+      if (n >= 0 && !vis[n]) go(n, 0);
+    }
+  }, s = findCity(a);
+  if (s >= 0) go(s, 1);
+  return out;
+}
+
+function shortest(a, b) {
+  const s = findCity(a), d = findCity(b);
+  if (s < 0 || d < 0) return { err: 'City not found.' };
+  if (s === d) return { err: 'You are already in ' + a + '!' };
+  const dist = Array(MAXCITY).fill(Infinity), par = Array(MAXCITY).fill(-1), fu = Array(MAXCITY).fill(-1), vis = Array(MAXCITY).fill(false);
+  dist[s] = 0;
+  for (let c = 0; c < MAXCITY; c++) {
+    let u = -1;
+    for (let i = 0; i < MAXCITY; i++) {
+      if (cities[i] && !vis[i] && (u < 0 || dist[i] < dist[u])) u = i;
+    }
+    if (u < 0 || dist[u] === Infinity || u === d) break;
+    vis[u] = true;
+    for (const f of cities[u].dep) {
+      const v = findCity(f.e);
+      if (v < 0 || vis[v]) continue;
+      if (dist[u] + dur(f) < dist[v]) {
+        dist[v] = dist[u] + dur(f);
+        par[v] = u;
+        fu[v] = f.no;
+      }
+    }
+  }
+  if (dist[d] === Infinity) return { err: `No flight path exists from ${a} to ${b}.` };
+  const p = [];
+  for (let c = d; c !== -1; c = par[c]) p.unshift(c);
+  return { path: p.map(i => cities[i].name), fl: p.slice(1).map(i => fu[i]), t: dist[d] };
+}
+
+function findRoute(a, b, day) {
+  if (a === b) return null;
+  const ai = findCity(a), bi = findCity(b);
+  if (ai < 0 || bi < 0) return null;
+  const dl = cities[ai].dep, al = cities[bi].arr;
+  for (const f of dl) if (f.e === b) return { day, n: 1, f1: f.no, f2: -1 };
+  for (const f1 of dl) {
+    for (const f2 of al) {
+      if (f1.e === f2.s && f1.e !== a && lay(f1, f2) >= MINLAY) {
+        return { day, n: 2, f1: f1.no, f2: f2.no };
+      }
+    }
+  }
+  return null;
+}
+
+const pax = (r, d) => {
+  const a = byNo(r.f1);
+  if (a) a.pax = Math.max(0, a.pax + d);
+  if (r.n === 2) {
+    const b = byNo(r.f2);
+    if (b) b.pax = Math.max(0, b.pax + d);
+  }
+};
+
+const cmp = (a, b) => a.last < b.last ? -1 : a.last > b.last ? 1 : a.first < b.first ? -1 : a.first > b.first ? 1 : 0;
+
+function book(first, last, s, e, type, d1, d2) {
+  const r1 = findRoute(s, e, d1);
+  if (!r1) return { err: 'Reservation system cannot handle outbound travel needs.' };
+  let r2 = null;
+  if (type === ROUND) {
+    r2 = findRoute(e, s, d2);
+    if (!r2) return { err: 'Reservation system cannot handle return travel needs.' };
+  }
+  pax(r1, 1);
+  if (r2) pax(r2, 1);
+  const R = { first, last, type, r1, r2: r2 || { day: 0, n: 0, f1: -1, f2: -1 } };
+  let i = 0;
+  while (i < res.length && !(cmp(R, res[i]) < 0)) i++;
+  res.splice(i, 0, R);
+  return { R };
+}
+
+const matches = (f, l) => res.filter(r => r.first === f && r.last === l);
+
+function cancel(f, l) {
+  const m = matches(f, l);
+  m.forEach(r => {
+    pax(r.r1, -1);
+    if (r.type === ROUND) pax(r.r2, -1);
+  });
+  res = res.filter(r => !m.includes(r));
+  return m.length;
+}
+
+/* ===== HELPERS ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hm = t => String(Math.floor(t / 100)).padStart(2, '0') + ':' + String(t % 100).padStart(2, '0');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayS = d => (d % 100) + ' ' + MON[Math.floor(d / 100) - 1];
+const dstr = m => Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm';
+const names = () => cities.filter(Boolean).map(c => c.name).sort();
+const opts = sel => names().map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+const mmdd = v => { const p = v.split('-'); return +p[1] * 100 + +p[2]; };
+const iso = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+
+const IATA_MAP = {
+  Lahore: 'LHE',
+  Karachi: 'KHI',
+  Islamabad: 'ISB',
+  Quetta: 'UET',
+  Peshawar: 'PEW'
+};
+const iata = c => IATA_MAP[c] || esc(c.slice(0, 3).toUpperCase());
+
+const S = {};
+
+function jumpToCity(cityName) {
+  S.dep = cityName;
+  location.hash = '#dep';
+}
+
+const ftab = l => l.length
+  ? `<div class="table-wrap"><table>
+      <thead><tr><th>Flight</th><th>From</th><th>Departs</th><th>To</th><th>Arrives</th><th>Duration</th><th>Passengers</th></tr></thead>
+      <tbody>${l.map(f => `<tr>
+        <td><span class="flight-pill">AP-${f.no}</span></td>
+        <td><button type="button" class="city-link" data-city="${esc(f.s)}">${esc(f.s)}</button> <span class="muted">(${iata(f.s)})</span></td>
+        <td class="time-mono">${hm(f.dep)}</td>
+        <td><button type="button" class="city-link" data-city="${esc(f.e)}">${esc(f.e)}</button> <span class="muted">(${iata(f.e)})</span></td>
+        <td class="time-mono">${hm(f.arr)}</td>
+        <td class="muted">${dstr(dur(f))}</td>
+        <td><span class="pax-badge${f.pax > 0 ? ' active' : ''}">${f.pax}</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`
+  : '<div class="empty-state">No flights found for the selected criteria.</div>';
+
+const say = (el, t, ok) => { el.className = 'alert ' + (ok ? 'ok' : 'er'); el.textContent = t; };
+const cityPick = (id, lab, sel) => `<label>${lab}<select id="${id}">${opts(sel)}</select></label>`;
+
+/* ===== BOARDING PASS / TICKET ===== */
+const PLANE_SVG = '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+const LOGO_MINI = '<span class="ticket-brand-logo"><svg viewBox="0 0 40 40"><polygon points="4,30 22,8 28,8 14,30" fill="#0B192C"/><polygon points="15,30 28,12 36,12 24,30" fill="#163A63"/><polygon points="20,30 30,19 36,19 29,30" fill="#3B82F6"/></svg></span>';
+
+const legHtml = f => `
+  <div class="ticket-leg">
+    <div class="leg-point">
+      <b class="iata-code">${iata(f.s)}</b>
+      <span class="leg-time">${hm(f.dep)}</span>
+      <small class="leg-city">${esc(f.s)}</small>
+    </div>
+    <div class="leg-mid">
+      <small>Flight AP-${f.no}</small>
+      <div class="leg-line"><i></i>${PLANE_SVG}<i></i></div>
+      <small>${dstr(dur(f))}</small>
+    </div>
+    <div class="leg-point right">
+      <b class="iata-code">${iata(f.e)}</b>
+      <span class="leg-time">${hm(f.arr)}</span>
+      <small class="leg-city">${esc(f.e)}</small>
+    </div>
+  </div>`;
+
+const secHtml = (title, r) => {
+  const a = byNo(r.f1), b = r.n === 2 ? byNo(r.f2) : null;
+  return `
+    <div class="ticket-section-head"><b>${title}</b><span>${dayS(r.day)}</span></div>
+    ${legHtml(a)}
+    ${b ? `<div class="layover-badge">Connection layover: ${dstr(lay(a, b))} in ${esc(a.e)} (${iata(a.e)})</div>${legHtml(b)}` : ''}`;
+};
+
+function bars(seed) {
+  let h = 0;
+  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  let x = 0, s = '';
+  while (x < 300) {
+    h = (h * 1664525 + 1013904223) >>> 0;
+    const w = 1 + (h >>> 24) % 4;
+    if ((h >>> 16) & 1) s += `<rect x="${x}" width="${w}" height="44" />`;
+    x += w + 1 + (h >>> 8) % 3;
+  }
+  return `<svg viewBox="0 0 300 44" preserveAspectRatio="none">${s}</svg>`;
+}
+
+const ticketHtml = r => {
+  const fl = [r.r1.f1, r.r1.n === 2 ? r.r1.f2 : 0]
+    .concat(r.type === ROUND ? [r.r2.f1, r.r2.n === 2 ? r.r2.f2 : 0] : [])
+    .filter(Boolean)
+    .map(n => 'AP-' + n)
+    .join(', ');
+
+  return `
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="ticket-head">
+          <div class="ticket-brand">
+            ${LOGO_MINI}
+            <div>
+              <b>AIR PAK</b>
+              <span>Domestic Boarding Pass</span>
+            </div>
+          </div>
+          <span class="ticket-type-tag">${r.type === ROUND ? 'Round Trip' : 'One-Way'}</span>
+        </div>
+        <div class="ticket-body">
+          ${secHtml('Outbound', r.r1)}
+          ${r.type === ROUND ? secHtml('Return', r.r2) : ''}
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <div class="stub-field">
+          <small>Passenger</small>
+          <b class="pax-name">${esc(r.first)} ${esc(r.last)}</b>
+        </div>
+        <div class="stub-field">
+          <small>Trip Type</small>
+          <b>${r.type === ROUND ? 'Round trip' : 'One-way'}</b>
+        </div>
+        <div class="stub-field">
+          <small>Flight(s)</small>
+          <b>${fl}</b>
+        </div>
+        <div class="stub-barcode">${bars(r.first + r.last + r.r1.f1 + r.r1.day)}</div>
+      </div>
+    </div>`;
+};
+
+function modal(r) {
+  const m = document.createElement('div');
+  m.className = 'modal-backdrop';
+  m.innerHTML = `
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Booking confirmed">
+      <div class="modal-head">
+        <div>
+          <h2>Booking confirmed</h2>
+          <p>Your Air Pak boarding pass has been issued and is ready below.</p>
+        </div>
+      </div>
+      ${ticketHtml(r)}
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="printTicket">Print boarding pass</button>
+        <button type="button" class="btn-primary" id="doneTicket">Done</button>
+      </div>
+    </div>`;
+  document.body.appendChild(m);
+  $('#printTicket').onclick = () => window.print();
+  $('#doneTicket').onclick = () => m.remove();
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+}
+
+/* ===== VIEWS ===== */
+const nameForm = (btn, cls) => `
+  <div class="card">
+    <div class="form-row">
+      <label>First name<input id="fn" value="${esc(S.fn || '')}" placeholder="e.g. Ayesha"></label>
+      <label>Last name<input id="ln" value="${esc(S.ln || '')}" placeholder="e.g. Khan"></label>
+      <button type="button" id="go" class="${cls || ''}">${btn}</button>
+    </div>
+  </div>
+  <div id="o"></div>`;
+
+const getNames = () => {
+  S.fn = $('#fn').value.trim();
+  S.ln = $('#ln').value.trim();
+  return [S.fn, S.ln];
+};
+
+const V = {
+  flights: () => {
+    const activeCities = cities.filter(Boolean).length;
+    const totalFlights = flights.length;
+    const totalPax = flights.reduce((acc, f) => acc + f.pax, 0);
+    const activeRoutes = new Set(flights.map(f => `${f.s}-${f.e}`)).size;
+    const metrics = `
+      <div class="metrics-strip">
+        <div class="metric-item" onclick="location.hash='#route'">
+          <div class="metric-label">Active Routes</div>
+          <div class="metric-value">${activeRoutes}</div>
+          <div class="metric-sub">Direct city pairs</div>
+        </div>
+        <div class="metric-item" onclick="location.hash='#flights'">
+          <div class="metric-label">Scheduled Flights</div>
+          <div class="metric-value">${totalFlights}</div>
+          <div class="metric-sub">Daily operations</div>
+        </div>
+        <div class="metric-item" onclick="location.hash='#cities'">
+          <div class="metric-label">Served Cities</div>
+          <div class="metric-value">${activeCities}</div>
+          <div class="metric-sub">Domestic airports</div>
+        </div>
+        <div class="metric-item" onclick="location.hash='#book'">
+          <div class="metric-label">Total Passengers</div>
+          <div class="metric-value">${totalPax}</div>
+          <div class="metric-sub">Booked seats</div>
+        </div>
+      </div>`;
+    return [
+      'All Flights',
+      'Live Air Pak domestic flight schedule sorted by flight number. Passenger counts update automatically.',
+      'Network Overview',
+      metrics + ftab(flights)
+    ];
+  },
+
+  cities: () => [
+    'Cities',
+    'Every destination served by Air Pak, indexed by its hash table slot.',
+    'Task 1',
+    `<div class="table-wrap"><table>
+      <thead><tr><th>Hash Slot</th><th>IATA Code</th><th>City</th></tr></thead>
+      <tbody>${cities.map((c, i) => c ? `<tr>
+        <td><span class="flight-pill">${i}</span></td>
+        <td class="time-mono">${iata(c.name)}</td>
+        <td><button type="button" class="city-link" data-city="${esc(c.name)}">${esc(c.name)}</button></td>
+      </tr>` : '').join('')}</tbody>
+    </table></div>`
+  ],
+
+  dep: () => {
+    const c = S.dep || names()[0];
+    return [
+      'Departures',
+      'Flights departing from the selected city, sorted chronologically by departure time.',
+      'Task 2',
+      `<div class="card"><div class="form-row">${cityPick('c', 'Departure city', c)}</div></div>${ftab(cities[findCity(c)].dep)}`,
+      () => { $('#c').onchange = e => { S.dep = e.target.value; show(); }; }
+    ];
+  },
+
+  arr: () => {
+    const c = S.arr || names()[0];
+    return [
+      'Arrivals',
+      'Flights arriving at the selected city, sorted chronologically by arrival time.',
+      'Task 3',
+      `<div class="card"><div class="form-row">${cityPick('c', 'Arrival city', c)}</div></div>${ftab(cities[findCity(c)].arr)}`,
+      () => { $('#c').onchange = e => { S.arr = e.target.value; show(); }; }
+    ];
+  },
+
+  reach: () => {
+    const c = S.reach || names()[0], l = reach(c);
+    return [
+      'Reachable Cities',
+      'All destinations reachable from the origin city via connecting flights (depth-first search).',
+      'Task 4',
+      `<div class="card"><div class="form-row">${cityPick('c', 'Start city', c)}</div></div>
+       <p class="muted">${l.length ? `${l.length} city(ies) reachable from <b>${esc(c)}</b> (${iata(c)}):` : `No city can be reached from <b>${esc(c)}</b>.`}</p>
+       ${l.length ? `<ol class="city-list">${l.map((n, i) => `<li><span class="idx">${i + 1}</span><span>${esc(n)}</span><span class="muted" style="margin:0 0 0 auto">${iata(n)}</span></li>`).join('')}</ol>` : '<div class="empty-state">No onward flights depart from this airport.</div>'}`,
+      () => { $('#c').onchange = e => { S.reach = e.target.value; show(); }; }
+    ];
+  },
+
+  path: () => [
+    'Shortest Path',
+    'Fastest itinerary between two cities by total flight time using Dijkstra’s algorithm.',
+    'Task 5',
+    `<div class="card"><div class="form-row">${cityPick('a', 'From', S.pa || names()[0])}${cityPick('b', 'To', S.pb || names()[1])}<button type="button" class="btn-primary" id="go">Find shortest path</button></div></div><div id="o"></div>`,
+    () => {
+      $('#go').onclick = () => {
+        S.pa = $('#a').value; S.pb = $('#b').value;
+        const r = shortest(S.pa, S.pb);
+        $('#o').innerHTML = r.err
+          ? `<p class="alert er">${esc(r.err)}</p>`
+          : `<div class="card">
+              <div class="route-chain">${r.path.map((n, i) => `<span>${esc(n)} (${iata(n)})</span>${i < r.fl.length ? `<span class="route-hop">AP-${r.fl[i]} &rarr;</span>` : ''}`).join('')}</div>
+              <div class="muted" style="margin:0">Total flight time: <b>${Math.floor(r.t / 60)} hours ${r.t % 60} minutes</b></div>
+             </div>`;
+      };
+    }
+  ],
+
+  route: () => [
+    'Find Route',
+    'Finds a direct flight or a one-stop connection with a minimum 30-minute layover.',
+    'Task 6',
+    `<div class="card"><div class="form-row">${cityPick('a', 'From', S.ra || names()[0])}${cityPick('b', 'To', S.rb || names()[1])}<label>Travel date<input type="date" id="d" value="${S.rd || iso(1)}"></label><button type="button" class="btn-primary" id="go">Find route</button></div></div><div id="o"></div>`,
+    () => {
+      $('#go').onclick = () => {
+        S.ra = $('#a').value; S.rb = $('#b').value; S.rd = $('#d').value;
+        const r = findRoute(S.ra, S.rb, mmdd(S.rd));
+        $('#o').innerHTML = !r
+          ? '<p class="alert er">No route found: there is no direct flight and no valid one-stop connection.</p>'
+          : `<div class="result-title">${r.n === 1 ? 'Direct flight' : 'One-stop connection'} &middot; ${dayS(r.day)}</div>
+             ${ftab([byNo(r.f1), r.n === 2 ? byNo(r.f2) : null].filter(Boolean))}
+             ${r.n === 2 ? `<p class="muted">Layover of <b>${dstr(lay(byNo(r.f1), byNo(r.f2)))}</b> in ${esc(byNo(r.f1).e)} (${iata(byNo(r.f1).e)}).</p>` : ''}`;
+      };
+    }
+  ],
+
+  book: () => [
+    'Book a Flight',
+    'Reserve a one-way or round-trip itinerary. A boarding pass is issued immediately upon confirmation.',
+    'Task 7',
+    `<div class="card">
+      <div class="form-row">
+        <label>First name<input id="fn" value="${esc(S.fn || '')}" placeholder="e.g. Ayesha"></label>
+        <label>Last name<input id="ln" value="${esc(S.ln || '')}" placeholder="e.g. Khan"></label>
+      </div>
+      <div class="form-row">
+        ${cityPick('a', 'From', S.ba || names()[0])}
+        ${cityPick('b', 'To', S.bb || names()[1])}
+      </div>
+      <div class="form-row">
+        <label>Trip type
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="t" value="1" checked> One-way</label>
+            <label class="radio-option"><input type="radio" name="t" value="0"> Round trip</label>
+          </div>
+        </label>
+        <label>Departure day<input type="date" id="d1" value="${iso(1)}"></label>
+        <label>Return day<input type="date" id="d2" value="${iso(8)}" disabled></label>
+      </div>
+      <div style="margin-top:16px"><button type="button" class="btn-primary" id="go">Confirm booking</button></div>
+    </div>
+    <p id="m"></p>`,
+    () => {
+      document.querySelectorAll('[name=t]').forEach(r => r.onchange = () => {
+        $('#d2').disabled = $('[name=t]:checked').value !== '0';
+      });
+      $('#go').onclick = () => {
+        const [f, l] = getNames();
+        S.ba = $('#a').value; S.bb = $('#b').value;
+        const m = $('#m');
+        if (!f || !l) return say(m, 'Please enter the passenger’s first and last name.');
+        if (S.ba === S.bb) return say(m, 'Departure and destination must be different cities.');
+        const t = +$('[name=t]:checked').value;
+        const r = book(f, l, S.ba, S.bb, t, mmdd($('#d1').value), mmdd($('#d2').value));
+        if (r.err) return say(m, r.err);
+        say(m, `Reservation confirmed for ${f} ${l}.`, 1);
+        modal(r.R);
+      };
+    }
+  ],
+
+  sched: () => [
+    'Passenger Schedule',
+    'Look up every active reservation and boarding pass under a passenger’s name.',
+    'Task 8',
+    nameForm('Show schedule', 'btn-primary'),
+    () => {
+      const run = () => {
+        const [f, l] = getNames(), m = f && l ? matches(f, l) : [];
+        $('#o').innerHTML = !f || !l
+          ? '<p class="alert er">Enter both first and last name.</p>'
+          : m.length
+            ? `<p class="alert ok">${m.length} reservation(s) found for ${esc(f)} ${esc(l)}.</p>${m.map(ticketHtml).join('')}`
+            : `<p class="alert er">No reservation found for ${esc(f)} ${esc(l)}.</p>`;
+      };
+      $('#go').onclick = run;
+      $('#ln').onkeydown = e => e.key === 'Enter' && run();
+    }
+  ],
+
+  cancel: () => [
+    'Cancel Booking',
+    'Remove all reservations under a passenger’s name and release their seats back to inventory.',
+    'Task 9',
+    nameForm('Cancel reservation', 'btn-danger'),
+    () => {
+      $('#go').onclick = () => {
+        const [f, l] = getNames(), o = $('#o');
+        if (!f || !l) return o.innerHTML = '<p class="alert er">Enter both first and last name.</p>';
+        const n = matches(f, l).length;
+        if (!n) return o.innerHTML = `<p class="alert er">No reservation found for ${esc(f)} ${esc(l)}.</p>`;
+        o.innerHTML = `
+          <div class="card">
+            <p style="margin:0 0 14px">Delete <b>${n}</b> reservation(s) for <b>${esc(f)} ${esc(l)}</b>? This action cannot be undone.</p>
+            <div style="display:flex;gap:10px">
+              <button type="button" class="btn-danger" id="y">Yes, delete</button>
+              <button type="button" class="btn-ghost" id="k">Keep reservation</button>
+            </div>
+          </div>`;
+        $('#y').onclick = () => { cancel(f, l); o.innerHTML = `<p class="alert ok">Reservation for ${esc(f)} ${esc(l)} deleted.</p>`; };
+        $('#k').onclick = () => { o.innerHTML = ''; };
+      };
+    }
+  ]
+};
+
+const NAV = [
+  ['flights', 'All Flights'],
+  ['cities', 'Cities'],
+  ['dep', 'Departures'],
+  ['arr', 'Arrivals'],
+  ['reach', 'Reachable Cities'],
+  ['path', 'Shortest Path'],
+  ['route', 'Find Route'],
+  ['book', 'Book a Flight'],
+  ['sched', 'Passenger Schedule'],
+  ['cancel', 'Cancel Booking']
+];
+
+function show() {
+  const k = location.hash.slice(1);
+  const key = V[k] ? k : 'flights';
+  const v = V[key]();
+  $('#main').innerHTML = `
+    <div class="page-header">
+      <div>
+        <h1>${v[0]}</h1>
+        <p>${v[1]}</p>
+      </div>
+      <span class="task-badge">${v[2]}</span>
+    </div>
+    ${v[3]}`;
+  if (v[4]) v[4]();
+
+  document.querySelectorAll('.city-link').forEach(btn => {
+    btn.addEventListener('click', () => jumpToCity(btn.dataset.city));
+  });
+
+  $('#nav').innerHTML = NAV.map(n =>
+    `<a href="#${n[0]}"${n[0] === key ? ' class="active"' : ''}>${n[1]}</a>`
+  ).join('');
+}
+
+/* ===== THEME TOGGLE ===== */
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  $('#themeLabel').textContent = isDark ? 'Light' : 'Dark';
+  $('#themeIcon').innerHTML = isDark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+
+const initialTheme = localStorage.getItem('airpak-theme') || 'light';
+setTheme(initialTheme);
+$('#themeBtn').onclick = () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('airpak-theme', next);
+  setTheme(next);
+};
+
+addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
